@@ -2,9 +2,7 @@ package parser
 
 import (
 	"bufio"
-	"fmt"
 	"os"
-	"strconv"
 )
 
 func ReadFile(filename string) ([]string, error) {
@@ -24,12 +22,4 @@ func ReadFile(filename string) ([]string, error) {
 		return nil, err
 	}
 	return lines, nil
-}
-
-func ParseAnts(line string) (int, error) {
-	ants, err := strconv.Atoi(line)
-	if err != nil || ants <= 0 {
-		return 0, fmt.Errorf("ERROR:Invalid data format")
-	}
-	return ants, nil
 }
