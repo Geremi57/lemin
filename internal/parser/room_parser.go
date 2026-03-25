@@ -16,7 +16,7 @@ func NewRoomParser(c *models.Colony) *RoomParser {
 	return &RoomParser{colony: c}
 }
 
-func (rp *RoomParser) ParseRooms(startIdx int, lines []string) (int, error) {
+func (rp *RoomParser) ParseRooms(lines []string, startIdx int) (int, error) {
 	isStart := false
 	isEnd := false
 
