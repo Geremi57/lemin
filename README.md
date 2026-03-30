@@ -93,6 +93,38 @@ Shortest path: start → roomA → end
 * No path — returns nil if end is unreachable
 * Direct connection — returns immediately if start links to end
 
+### DFS (Depth first serach)
+DFS is used to find more paths in a given graph so as to minimise the number of turns
+
+**How it works**
+* Goes deep into a particular path until the end or **dead end**
+
+* Using Backtracking recursion and tries other routes to get to the end
+* Find all paths
+
+```
+start
+├── A → B → end (path 1)
+├── A → C → end (path 2)
+└── D → end (path 3)
+
+Finds all 3 paths
+```
+
+## Edmonds karp in DFS
+computes the maximum flow of the network using breadth first search\
+It finds the maximum number number of vertex desjoint meaning the paths that dont share rooms they oly share the start and the end
+
+```
+Without disjoint paths:          With disjoint paths:
+                                 
+start → A → B → end              start → A → B → end
+start → A → C → end              start → C → D → end
+         ↑                            ↑
+    SHARES ROOM A!              NO SHARED ROOMS!
+    Ants block each other       Ants move in parallel!
+```
+
 ## Learning Goals
 
 * Graph algorithms
