@@ -33,12 +33,6 @@ func main() {
 		os.Exit(1)
 	}
 
-	// print after parsing only
-	for _, line := range lines {
-		fmt.Println(line)
-	}
-	fmt.Println() // blank line before moves
-
 	// Verify a path exists
 	shortestPath := solver.FindShortestPath(colony)
 	if shortestPath == nil {
@@ -64,4 +58,10 @@ func main() {
 	// Run simulation
 	sim := simulator.NewSimulator(colony, optimalAssignment)
 	sim.RunSimulation()
+
+	// print after parsing only
+	for _, line := range lines {
+		fmt.Println(line)
+	}
+	fmt.Println() // blank line before moves
 }
