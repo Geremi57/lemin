@@ -2,12 +2,13 @@ package main
 
 import (
 	"fmt"
+	"os"
+
 	"lem-in/internal/optimizer"
 	"lem-in/internal/parser"
 	"lem-in/internal/simulator"
 	"lem-in/internal/solver"
 	"lem-in/utils"
-	"os"
 )
 
 func main() {
@@ -24,10 +25,6 @@ func main() {
 		fmt.Fprintln(os.Stderr, "ERROR: cannot read file:", err)
 		os.Exit(1)
 	}
-	for _, line := range lines {
-		fmt.Println(line)
-	}
-	fmt.Println() // blank line before moves
 
 	// Parse the file
 	colony, err := parser.ParseFile(filename)
@@ -35,6 +32,12 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+
+	// print after parsing only
+	for _, line := range lines {
+		fmt.Println(line)
+	}
+	fmt.Println() // blank line before moves
 
 	// Verify a path exists
 	shortestPath := solver.FindShortestPath(colony)
