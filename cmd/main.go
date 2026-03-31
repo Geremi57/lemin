@@ -54,14 +54,14 @@ func main() {
 		fmt.Fprintln(os.Stderr, "ERROR: cannot find optimal path assignment")
 		os.Exit(1)
 	}
+	for _, line := range lines {
+		fmt.Println(line)
+	}
 
+	fmt.Println() // blank line before moves
 	// Run simulation
 	sim := simulator.NewSimulator(colony, optimalAssignment)
 	sim.RunSimulation()
 
 	// print after parsing only
-	for _, line := range lines {
-		fmt.Println(line)
-	}
-	fmt.Println() // blank line before moves
 }
